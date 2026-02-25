@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="stylesheet" href="./Style.css" />
+		<title>Calendar</title>
+	</head>
+	<body>
+		<h1>Рунный календарь</h1>
+
+		<div class="controls">
+			<label>Дата начала цикла:</label>
+			<input type="date" id="startDate" />
+			<button onclick="calculateRune()">Рассчитать руну</button>
+		</div>
+		<div id="result" style="margin-top: 20px"></div>
+		<div class="calendar" id="calendar"></div>
+
+		<div class="controls">
+			<label>Посмотреть руну на дату:</label>
+			<input type="date" id="targetDate" />
+			<button onclick="calculateRuneForCustomDate()">Показать руну</button>
+		</div>
+
+		<div id="customResult" style="margin-top: 20px"></div>
+
+		<script>
+			const runes = [
+				'Феху',
+				'Уруз',
+				'Турисаз',
+				'Ансуз',
+				'Райдо',
+				'Кеназ',
+				'Гебо',
+				'Вуньо',
+				'Хагалаз',
+				'Наутиз',
+				'Иса',
+				'Йера',
+				'Эйваз',
+				'Перт',
+				'Альгиз',
+				'Соулу',
+				'Тейваз',
+				'Беркана',
+				'Эваз',
+				'Манназ',
+				'Лагуз',
+				'Ингваз',
+				'Дагаз',
+				'Отал',
+				'Вирд',
+			]
+			function calculateRune() {
+				const startDateInput = document.getElementById('startDate').value
+				if (!startDateInput) {
+					alert('Выберите дату начала цикла!')
+					return
+				}
+
+				const oneDay = 1000 * 60 * 60 * 24
+
+				const startDate = new Date(startDateInput)
+				const today = new Date()
+
+				startDate.setHours(0, 0, 0, 0)
+				today.setHours(0, 0, 0, 0)
+
+				const diffDays = Math.floor((today - startDate) / oneDay)
+
+				if (diffDays < 0) {
+					alert('Дата должна быть в прошлом!')
+					return
+				}
+
+				const runeIndex = Math.floor(diffDays / 3) % 25
+				const rune = runes[runeIndex]
+
+				document.getElementById(
+					'result'
+				).innerHTML = `Сегодняшняя руна цикла: <strong>${rune}</strong><br>
+         Прошло дней: ${diffDays}<br>
+         Номер руны: ${runeIndex + 1} из 25<br>
+         День внутри руны: ${(diffDays % 3) + 1} из 3`
+			}
+
+			function calculateRuneForCustomDate() {
+				const startDateInput = document.getElementById('startDate').value
+				const targetDateInput = document.getElementById('targetDate').value
+
+				if (!startDateInput) {
+					alert('Сначала выберите дату начала цикла!')
+					return
+				}
+
+				if (!targetDateInput) {
+					alert('Выберите дату, для которой нужно узнать руну!')
+					return
+				}
+
+				const oneDay = 1000 * 60 * 60 * 24
+
+				const startDate = new Date(startDateInput)
+				const targetDate = new Date(targetDateInput)
+
+				startDate.setHours(0, 0, 0, 0)
+				targetDate.setHours(0, 0, 0, 0)
+
+				const diffDays = Math.floor((targetDate - startDate) / oneDay)
+
+				if (diffDays < 0) {
+					alert('Дата просмотра должна быть позже даты начала цикла!')
+					return
+				}
+
+				const runeIndex = Math.floor(diffDays / 3) % 25
+				const rune = runes[runeIndex]
+
+				document.getElementById(
+					'customResult'
+				).innerHTML = `Руна на выбранную дату: <strong>${rune}</strong><br>
+		Прошло дней от начала цикла: ${diffDays}<br>
+		Номер руны: ${runeIndex + 1} из 25<br>
+		День внутри руны: ${(diffDays % 3) + 1} из 3`
+			}
+		</script>
+	</body>
+</html>

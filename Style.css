@@ -1,0 +1,53 @@
+ body {
+        font-family: Arial, sans-serif;
+        background: #111;
+        color: #f5f5f5;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-top: 60px;
+    }
+
+    input, button {
+        padding: 10px;
+        margin: 10px;
+        font-size: 16px;
+    }
+
+    .result {
+        margin-top: 30px;
+        font-size: 24px;
+    }
+
+		/* function calculateRune() {
+				const startDateInput = document.getElementById('startDate').value
+				if (!startDateInput) {
+					alert('Выберите дату начала цикла!')
+					return
+				}
+
+				const oneDay = 1000 * 60 * 60 * 24
+
+				const startDate = new Date(startDateInput)
+				const today = new Date()
+
+				startDate.setHours(0, 0, 0, 0)
+				today.setHours(0, 0, 0, 0)
+
+				const diffDays = Math.floor((today - startDate) / oneDay)
+
+				if (diffDays < 0) {
+					alert('Дата должна быть в прошлом!')
+					return
+				}
+
+				const runeIndex = Math.floor(diffDays / 3) % 25
+				const rune = runes[runeIndex]
+
+				document.getElementById(
+					'result'
+				).innerHTML = `Сегодняшняя руна цикла: <strong>${rune}</strong><br>
+         Прошло дней: ${diffDays}<br>
+         Номер руны: ${runeIndex + 1} из 25<br>
+         День внутри руны: ${(diffDays % 3) + 1} из 3`
+			} */
